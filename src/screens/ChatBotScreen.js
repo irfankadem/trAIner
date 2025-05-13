@@ -20,7 +20,6 @@ const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
 
 
-// Basit ID üretici
 const generateId = () => Date.now().toString() + Math.floor(Math.random() * 1000);
 
 export default function ChatBotScreen() {
@@ -30,7 +29,6 @@ export default function ChatBotScreen() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // İlk açılışta verileri yükle
   useEffect(() => {
     const loadData = async () => {
       const threadsData = await AsyncStorage.getItem('@chat_threads');
@@ -45,7 +43,6 @@ export default function ChatBotScreen() {
     loadData();
   }, []);
 
-  // Aktif thread'e ait mesajları al
   const currentMessages = threads.find(t => t.id === currentThreadId)?.messages || [];
 
   const buildPrompt = (userMessage) => {
@@ -123,7 +120,7 @@ export default function ChatBotScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
       >
-        {/* Sekmeler */}
+        {}
         <View style={styles.tabBar}>
           {threads.map(thread => (
             <TouchableOpacity
@@ -146,7 +143,7 @@ export default function ChatBotScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Mesaj Listesi */}
+        {}
         <FlatList
           data={currentMessages}
           keyExtractor={(_, i) => i.toString()}
@@ -163,7 +160,7 @@ export default function ChatBotScreen() {
           contentContainerStyle={{ padding: 16 }}
         />
 
-        {/* Mesaj Giriş */}
+        {}
         <View style={styles.inputRow}>
           <TextInput
             style={styles.input}

@@ -41,7 +41,7 @@ export default function HomeScreen() {
     };
 
     if (isFocused) {
-      loadData(); // ekran her aktif olduğunda tetiklenir
+      loadData();
     }
   }, [isFocused]);
 

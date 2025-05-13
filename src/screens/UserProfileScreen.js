@@ -38,7 +38,6 @@ export default function UserProfileScreen() {
       await AsyncStorage.setItem('@user_profile', JSON.stringify(updatedProfile));
       Alert.alert('Başarılı ✅', 'Profil kaydedildi!');
 
-      // 🔥 Reset navigasyon — eski stack’leri sıfırlar
       if (profile) {
         navigation.reset({
           index: 0,

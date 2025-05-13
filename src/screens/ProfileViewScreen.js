@@ -39,7 +39,6 @@ export default function ProfileViewScreen() {
     }
   }, [isFocused]);
 
-  // Yönlendirme sadece loading bittikten sonra ve veri yoksa yapılmalı
   useEffect(() => {
     if (!loading && !profile) {
       navigation.reset({
@@ -58,7 +57,7 @@ export default function ProfileViewScreen() {
   }
 
   if (!profile) {
-    return null; // yönlendirme yapılacak
+    return null;
   }
 
   return (
