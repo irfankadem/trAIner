@@ -59,17 +59,16 @@ export default function UserProfileScreen() {
       await AsyncStorage.setItem('@user_profile', JSON.stringify(updatedProfile));
       Alert.alert('Başarılı ✅', 'Profil kaydedildi!');
 
-      if (profile) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Profile' }],
-        });
+      // Profil sekmesini başa (Profilim ekranına) döndür:
+      // düzenlemede bir geri gidilir, ilk oluşturmada form, profil ekranıyla değiştirilir
+      if (navigation.canGoBack()) {
+        navigation.goBack();
       } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        });
+        navigation.replace('ProfileMain');
       }
+
+      // Sekmeler üst navigatörde olduğu için Ana Sayfa'ya oradan gidilir
+      navigation.getParent()?.navigate('Home');
     } catch (error) {
       console.error('Kaydetme hatası:', error);
       Alert.alert('Hata ❌', 'Profil kaydedilemedi.');

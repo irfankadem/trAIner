@@ -45,14 +45,12 @@ export default function ProfileViewScreen() {
     }
   }, [isFocused]);
 
+  // Profil yoksa bu ekranın yerine doğrudan profil formunu aç
   useEffect(() => {
     if (!loading && !profile) {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'UserProfile' }],
-      });
+      navigation.replace('UserProfile');
     }
-  }, [loading, profile]);
+  }, [loading, profile, navigation]);
 
   if (loading) {
     return (

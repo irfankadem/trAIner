@@ -1,7 +1,6 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../screens/HomeScreen';
-import ProfileViewScreen from '../screens/ProfileViewScreen';
 import ChatBotScreen from '../screens/ChatBotScreen';
 import { Ionicons } from '@expo/vector-icons';
 import ProfileStack from '../navigation/ProfileStack';

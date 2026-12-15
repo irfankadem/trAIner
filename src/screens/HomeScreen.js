@@ -12,11 +12,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { GOAL_LABELS, ACTIVITY_LABELS, normalizeProfile } from '../utils/profile';
 
 export default function HomeScreen() {
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [noteInput, setNoteInput] = useState('');
@@ -79,10 +80,15 @@ export default function HomeScreen() {
     );
   }
 
+  // Profil yoksa karşılama ekranı göster ve profil oluşturmaya yönlendir
   if (!profile) {
     return (
       <View style={styles.center}>
-        <Text>Profil bulunamadı.</Text>
+        <Text style={styles.greeting}>👋 trAIner'a hoş geldin!</Text>
+        <Text style={styles.welcomeText}>
+          Sana özel antrenman ve beslenme önerileri için önce profilini oluştur.
+        </Text>
+        <Button title="Profil Oluştur" onPress={() => navigation.navigate('Profile')} />
       </View>
     );
   }
@@ -205,5 +211,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 24,
+  },
+  welcomeText: {
+    fontSize: 16,
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 20,
   },
 });
