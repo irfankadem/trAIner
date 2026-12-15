@@ -14,10 +14,13 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { GEMINI_API_KEY } from '@env';
+import { GEMINI_API_KEY, GEMINI_MODEL } from '@env';
+
+// Model adı .env'den okunur; tanımlı değilse varsayılan model kullanılır
+const MODEL_NAME = GEMINI_MODEL || 'gemini-3.8-flash';
 
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
+const model = genAI.getGenerativeModel({ model: MODEL_NAME });
 
 
 const generateId = () => Date.now().toString() + Math.floor(Math.random() * 1000);
