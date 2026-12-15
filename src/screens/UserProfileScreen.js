@@ -12,24 +12,45 @@ import { Picker } from '@react-native-picker/picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRoute, useNavigation } from '@react-navigation/native';
 
+// Metni sayıya çevirir; Türkçe klavyedeki virgülü de ondalık ayırıcı kabul eder
+const toNumber = (text) => Number(String(text).trim().replace(',', '.'));
+
+// Değer geçerli bir sayı mı ve verilen aralıkta mı?
+const inRange = (text, min, max) => {
+  if (String(text).trim() === '') return false;
+  const value = toNumber(text);
+  return !Number.isNaN(value) && value >= min && value <= max;
+};
+
 export default function UserProfileScreen() {
   const route = useRoute();
   const navigation = useNavigation();
   const { profile } = route.params || {};
 
+  // TextInput metin beklediği için sayılar String() ile metne çevrilir
   const [name, setName] = useState(profile?.name || '');
-  const [age, setAge] = useState(profile?.age || '');
-  const [height, setHeight] = useState(profile?.height || '');
-  const [weight, setWeight] = useState(profile?.weight || '');
+  const [age, setAge] = useState(profile?.age ? String(profile.age) : '');
+  const [height, setHeight] = useState(profile?.height ? String(profile.height) : '');
+  const [weight, setWeight] = useState(profile?.weight ? String(profile.weight) : '');
+  const [gender, setGender] = useState(profile?.gender || 'male');
   const [goal, setGoal] = useState(profile?.goal || 'maintain');
   const [activity, setActivity] = useState(profile?.activity || 'medium');
 
   const handleSubmit = async () => {
+    // Alanları kontrol et; hata varsa kullanıcıya göster ve kaydetme
+    const error = validate();
+    if (error) {
+      Alert.alert('Eksik veya hatalı bilgi', error);
+      return;
+    }
+
+    // Sayılar metin değil number olarak kaydedilir
     const updatedProfile = {
-      name,
-      age,
-      height,
-      weight,
+      name: name.trim(),
+      age: toNumber(age),
+      height: toNumber(height),
+      weight: toNumber(weight),
+      gender,
       goal,
       activity,
     };
@@ -55,6 +76,15 @@ export default function UserProfileScreen() {
     }
   };
 
+  // İlk hatanın mesajını döndürür, her şey doğruysa null döner
+  const validate = () => {
+    if (!name.trim()) return 'Ad Soyad boş bırakılamaz.';
+    if (!inRange(age, 10, 100)) return 'Yaş 10 ile 100 arasında bir sayı olmalı.';
+    if (!inRange(height, 100, 250)) return 'Boy 100 ile 250 cm arasında bir sayı olmalı.';
+    if (!inRange(weight, 30, 300)) return 'Kilo 30 ile 300 kg arasında bir sayı olmalı.';
+    return null;
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.label}>Ad Soyad</Text>
@@ -68,6 +98,12 @@ export default function UserProfileScreen() {
 
       <Text style={styles.label}>Kilo (kg)</Text>
       <TextInput style={styles.input} value={weight} onChangeText={setWeight} keyboardType="numeric" />
+
+      <Text style={styles.label}>Cinsiyet</Text>
+      <Picker selectedValue={gender} onValueChange={setGender} style={styles.picker}>
+        <Picker.Item label="Erkek" value="male" />
+        <Picker.Item label="Kadın" value="female" />
+      </Picker>
 
       <Text style={styles.label}>Hedef</Text>
       <Picker selectedValue={goal} onValueChange={setGoal} style={styles.picker}>
