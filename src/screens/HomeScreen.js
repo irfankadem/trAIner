@@ -63,6 +63,7 @@ export default function HomeScreen() {
       setNoteInput('');
       Alert.alert('Kaydedildi ✅', 'Notun listeye eklendi.');
     } catch (e) {
+      console.error('Not kaydedilemedi:', e);
       Alert.alert('Hata ❌', 'Not kaydedilemedi.');
     }
   };
@@ -74,6 +75,7 @@ export default function HomeScreen() {
       await AsyncStorage.setItem('@user_notes', JSON.stringify(updatedNotes));
       setNotes(updatedNotes);
     } catch (e) {
+      console.error('Not silinemedi:', e);
       Alert.alert('Hata ❌', 'Not silinemedi.');
     }
   };
