@@ -44,7 +44,7 @@ BMI and calorie values are estimates, not medical advice. Daily calorie needs ar
 
    ```
    GEMINI_API_KEY=buraya_anahtar
-   GEMINI_MODEL=gemini-3.8-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 
    Replace `buraya_anahtar` ("your key here") with your key. You can get an API key from [Google AI Studio](https://aistudio.google.com/). The `.env` file is not committed to git.
