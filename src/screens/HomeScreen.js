@@ -13,7 +13,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { GOAL_LABELS, ACTIVITY_LABELS, normalizeProfile } from '../utils/profile';
+import {
+  GOAL_LABELS,
+  ACTIVITY_LABELS,
+  normalizeProfile,
+  calcBMI,
+  calcCalories,
+} from '../utils/profile';
 
 export default function HomeScreen() {
   const isFocused = useIsFocused();
@@ -93,6 +99,10 @@ export default function HomeScreen() {
     );
   }
 
+  // Sağlık özeti için hesaplanan değerler (eksik veri varsa null olur)
+  const bmi = calcBMI(profile.weight, profile.height);
+  const calories = calcCalories(profile);
+
   return (
     <SafeAreaView style={styles.safeContainer}>
       <View style={styles.container}>
@@ -108,6 +118,16 @@ export default function HomeScreen() {
           <Text style={styles.label}>🎯 Hedef: {GOAL_LABELS[profile.goal]}</Text>
           <Text style={styles.label}>💪 Aktivite: {ACTIVITY_LABELS[profile.activity]}</Text>
         </View>
+
+        <View style={styles.healthCard}>
+          <Text style={styles.label}>
+            📊 Vücut Kitle İndeksi: {bmi ? `${bmi.value} (${bmi.category})` : '-'}
+          </Text>
+          <Text style={styles.label}>
+            🔥 Günlük kalori ihtiyacı: {calories ? `${calories} kcal` : '-'}
+          </Text>
+        </View>
+        <Text style={styles.disclaimer}>Tahmini değerlerdir, tıbbi tavsiye değildir.</Text>
 
         <View style={styles.noteCard}>
           <Text style={styles.noteTitle}>📝 Notlarım</Text>
@@ -166,6 +186,17 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     marginBottom: 8,
+  },
+  healthCard: {
+    backgroundColor: '#e9f7ef',
+    padding: 16,
+    borderRadius: 10,
+    marginTop: 12,
+  },
+  disclaimer: {
+    fontSize: 12,
+    color: 'gray',
+    marginTop: 6,
   },
   noteCard: {
     backgroundColor: '#e8f0fe',
