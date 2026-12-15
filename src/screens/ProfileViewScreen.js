@@ -10,6 +10,12 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  GOAL_LABELS,
+  ACTIVITY_LABELS,
+  GENDER_LABELS,
+  normalizeProfile,
+} from '../utils/profile';
 
 export default function ProfileViewScreen() {
   const navigation = useNavigation();
@@ -22,7 +28,7 @@ export default function ProfileViewScreen() {
       try {
         const json = await AsyncStorage.getItem('@user_profile');
         if (json) {
-          setProfile(JSON.parse(json));
+          setProfile(normalizeProfile(JSON.parse(json)));
         } else {
           setProfile(null);
         }
@@ -66,10 +72,11 @@ export default function ProfileViewScreen() {
         <Text style={styles.title}>Profil Bilgileri</Text>
         <Text style={styles.item}>👤 Ad Soyad: {profile.name}</Text>
         <Text style={styles.item}>📅 Yaş: {profile.age}</Text>
+        <Text style={styles.item}>🚻 Cinsiyet: {GENDER_LABELS[profile.gender]}</Text>
         <Text style={styles.item}>📏 Boy: {profile.height} cm</Text>
         <Text style={styles.item}>⚖️ Kilo: {profile.weight} kg</Text>
-        <Text style={styles.item}>🎯 Hedef: {profile.goal}</Text>
-        <Text style={styles.item}>💪 Aktivite: {profile.activity}</Text>
+        <Text style={styles.item}>🎯 Hedef: {GOAL_LABELS[profile.goal]}</Text>
+        <Text style={styles.item}>💪 Aktivite: {ACTIVITY_LABELS[profile.activity]}</Text>
 
         <View style={{ marginTop: 30 }}>
           <Button

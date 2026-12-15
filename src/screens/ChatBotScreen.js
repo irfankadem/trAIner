@@ -15,6 +15,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { GEMINI_API_KEY, GEMINI_MODEL } from '@env';
+import { GOAL_LABELS, ACTIVITY_LABELS, normalizeProfile } from '../utils/profile';
 
 // Model adı .env'den okunur; tanımlı değilse varsayılan model kullanılır
 const MODEL_NAME = GEMINI_MODEL || 'gemini-3.8-flash';
@@ -40,7 +41,7 @@ export default function ChatBotScreen() {
 
       if (threadsData) setThreads(JSON.parse(threadsData));
       if (threadId) setCurrentThreadId(threadId);
-      if (profileData) setProfile(JSON.parse(profileData));
+      if (profileData) setProfile(normalizeProfile(JSON.parse(profileData)));
     };
 
     loadData();
@@ -50,7 +51,7 @@ export default function ChatBotScreen() {
 
   const buildPrompt = (userMessage) => {
     if (!profile) return userMessage;
-    return `Ben ${profile.weight} kilo, ${profile.height} cm boyunda, hedefi ${profile.goal} olan ve ${profile.activity} seviyede spor yapan biriyim. ${userMessage}`;
+    return `Ben ${profile.weight} kilo, ${profile.height} cm boyunda, hedefi "${GOAL_LABELS[profile.goal]}" olan ve "${ACTIVITY_LABELS[profile.activity]}" seviyede spor yapan biriyim. ${userMessage}`;
   };
 
   const handleSend = async () => {

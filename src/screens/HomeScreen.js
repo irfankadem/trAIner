@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused } from '@react-navigation/native';
+import { GOAL_LABELS, ACTIVITY_LABELS, normalizeProfile } from '../utils/profile';
 
 export default function HomeScreen() {
   const isFocused = useIsFocused();
@@ -26,7 +27,7 @@ export default function HomeScreen() {
       try {
         const profileData = await AsyncStorage.getItem('@user_profile');
         if (profileData) {
-          setProfile(JSON.parse(profileData));
+          setProfile(normalizeProfile(JSON.parse(profileData)));
         }
 
         const savedNotes = await AsyncStorage.getItem('@user_notes');
@@ -98,8 +99,8 @@ export default function HomeScreen() {
         <View style={styles.card}>
           <Text style={styles.label}>📏 Boy: {profile.height} cm</Text>
           <Text style={styles.label}>⚖️ Kilo: {profile.weight} kg</Text>
-          <Text style={styles.label}>🎯 Hedef: {profile.goal}</Text>
-          <Text style={styles.label}>💪 Aktivite: {profile.activity}</Text>
+          <Text style={styles.label}>🎯 Hedef: {GOAL_LABELS[profile.goal]}</Text>
+          <Text style={styles.label}>💪 Aktivite: {ACTIVITY_LABELS[profile.activity]}</Text>
         </View>
 
         <View style={styles.noteCard}>
