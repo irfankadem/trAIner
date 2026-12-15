@@ -1,42 +1,42 @@
 # trAIner
 
-trAIner, kullanıcının profiline göre kişisel antrenman ve beslenme önerileri veren bir mobil uygulamadır. React Native (Expo) ile yazılmıştır ve yapay zeka tarafında Google Gemini API'sini kullanır.
+trAIner is a mobile app that gives personalised workout and nutrition advice based on the user's profile. It is built with React Native (Expo) and uses the Google Gemini API for its AI features. The app's interface is in Turkish.
 
-## Özellikler
+## Features
 
-- **Profil:** Ad, yaş, cinsiyet, boy, kilo, hedef (korumak / kilo vermek / kilo almak) ve aktivite seviyesi kaydedilir. Form, hatalı değerleri kaydetmeden önce uyarır.
-- **Ana Sayfa:** Profil özeti, vücut kitle indeksi (BMI) ve kategorisi, günlük kalori ihtiyacı ve kişisel notlar.
-- **ChatBot:** Gemini tabanlı fitness ve beslenme asistanı.
-  - Profil bilgileri modele sistem talimatı (systemInstruction) olarak verilir.
-  - Sohbet geçmişi korunur; model önceki mesajları hatırlar.
-  - Yanıtlar Markdown olarak (kalın yazı, liste, başlık) gösterilir.
-  - En fazla 3 sohbet tutulur; sohbetler uzun basılarak yeniden adlandırılır.
-  - Boş sohbette örnek soru butonları bulunur.
-- **İlk açılış:** Profil yoksa Ana Sayfa'da karşılama metni ve "Profil Oluştur" butonu görünür.
+- **Profile:** Stores name, age, gender, height, weight, goal (maintain / lose weight / gain weight) and activity level. The form warns about invalid values before saving.
+- **Home:** Profile summary, body mass index (BMI) with its category, daily calorie needs and personal notes.
+- **ChatBot:** A fitness and nutrition assistant powered by Gemini.
+  - The profile is passed to the model as a system instruction (systemInstruction).
+  - Chat history is kept, so the model remembers earlier messages.
+  - Replies are rendered as Markdown (bold text, lists, headings).
+  - Up to 3 chats are kept; a long press on a chat renames it.
+  - An empty chat shows buttons with example questions.
+- **First launch:** If no profile exists, Home shows a welcome message and a "Profil Oluştur" (Create profile) button.
 
-BMI ve kalori değerleri tahminidir, tıbbi tavsiye değildir. Kalori ihtiyacı Mifflin-St Jeor formülüyle hesaplanır.
+BMI and calorie values are estimates, not medical advice. Daily calorie needs are calculated with the Mifflin-St Jeor equation.
 
-## Kullanılan teknolojiler
+## Tech stack
 
-| Teknoloji | Kullanım amacı |
+| Technology | Purpose |
 | --- | --- |
-| Expo SDK 53, React Native 0.79 | Mobil uygulama altyapısı |
-| React Navigation (bottom-tabs, native-stack) | Sekmeler ve ekranlar arası geçiş |
-| AsyncStorage | Profil, not ve sohbetlerin cihazda saklanması |
-| @google/generative-ai | Gemini API istemcisi |
-| react-native-markdown-display | Bot yanıtlarının Markdown gösterimi |
-| react-native-dotenv | API anahtarı ve model adının `.env` dosyasından okunması |
-| @react-native-picker/picker | Cinsiyet, hedef ve aktivite seçimi |
+| Expo SDK 53, React Native 0.79 | Mobile app framework |
+| React Navigation (bottom-tabs, native-stack) | Tabs and screen navigation |
+| AsyncStorage | Storing the profile, notes and chats on the device |
+| @google/generative-ai | Gemini API client |
+| react-native-markdown-display | Rendering bot replies as Markdown |
+| react-native-dotenv | Reading the API key and model name from `.env` |
+| @react-native-picker/picker | Gender, goal and activity selectors |
 
-## Kurulum
+## Setup
 
-1. Bağımlılıkları kur:
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. `.env.example` dosyasını `.env` olarak kopyala ve kendi Gemini API anahtarını yaz:
+2. Copy `.env.example` to `.env` and add your own Gemini API key:
 
    ```bash
    cp .env.example .env
@@ -47,46 +47,46 @@ BMI ve kalori değerleri tahminidir, tıbbi tavsiye değildir. Kalori ihtiyacı 
    GEMINI_MODEL=gemini-3.8-flash
    ```
 
-   API anahtarı [Google AI Studio](https://aistudio.google.com/) üzerinden alınabilir. `.env` dosyası git'e eklenmez.
+   Replace `buraya_anahtar` ("your key here") with your key. You can get an API key from [Google AI Studio](https://aistudio.google.com/). The `.env` file is not committed to git.
 
-3. Uygulamayı başlat (`-c` önbelleği temizler; `.env` değiştiğinde gereklidir):
+3. Start the app (`-c` clears the cache; this is required whenever `.env` changes):
 
    ```bash
    npx expo start -c
    ```
 
-   Ardından Expo Go ile QR kodu okut veya Android emülatör için `a` tuşuna bas.
+   Then scan the QR code with Expo Go, or press `a` to open it in an Android emulator.
 
-## Klasör yapısı
+## Folder structure
 
 ```
 trAIner/
-├── App.js                      # Uygulamanın girişi, navigasyon kapsayıcısı
-├── index.js                    # Expo kayıt dosyası
-├── app.json                    # Expo ayarları
-├── babel.config.js             # .env okuma (react-native-dotenv) ayarı
-├── .env.example                # Örnek ortam değişkenleri
-├── assets/                     # Uygulama ikonları ve açılış görseli
+├── App.js                       # App entry point, navigation container
+├── index.js                     # Expo registration file
+├── app.json                     # Expo settings
+├── babel.config.js              # .env loading (react-native-dotenv) config
+├── .env.example                 # Example environment variables
+├── assets/                      # App icons and splash image
 └── src/
     ├── navigation/
-    │   ├── TabNavigator.js     # Alt sekmeler: Ana Sayfa, ChatBot, Profil
-    │   └── ProfileStack.js     # Profil görüntüleme ve düzenleme ekranları
+    │   ├── TabNavigator.js      # Bottom tabs: Home, ChatBot, Profile
+    │   └── ProfileStack.js      # Profile view and edit screens
     ├── screens/
-    │   ├── HomeScreen.js       # Profil özeti, sağlık kartı, notlar
-    │   ├── ChatBotScreen.js    # Gemini sohbet ekranı
-    │   ├── ProfileViewScreen.js# Profil bilgileri
-    │   └── UserProfileScreen.js# Profil oluşturma / düzenleme formu
+    │   ├── HomeScreen.js        # Profile summary, health card, notes
+    │   ├── ChatBotScreen.js     # Gemini chat screen
+    │   ├── ProfileViewScreen.js # Profile details
+    │   └── UserProfileScreen.js # Create / edit profile form
     └── utils/
-        └── profile.js          # Türkçe etiketler, BMI ve kalori hesaplama
+        └── profile.js           # Turkish labels, BMI and calorie calculations
 ```
 
-## Veri saklama
+## Data storage
 
-Tüm veriler cihazda AsyncStorage ile tutulur:
+All data is stored on the device with AsyncStorage:
 
-| Anahtar | İçerik |
+| Key | Content |
 | --- | --- |
-| `@user_profile` | Kullanıcı profili |
-| `@user_notes` | Ana Sayfa notları |
-| `@chat_threads` | Sohbetler ve mesajları |
-| `@current_thread_id` | Açık olan sohbetin kimliği |
+| `@user_profile` | User profile |
+| `@user_notes` | Notes on the Home screen |
+| `@chat_threads` | Chats and their messages |
+| `@current_thread_id` | ID of the currently open chat |
